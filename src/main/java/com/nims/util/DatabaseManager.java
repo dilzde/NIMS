@@ -19,15 +19,13 @@ import java.sql.Statement;
  */
 public class DatabaseManager {
 
-    // Where the database file is stored on Windows
-    private static final String DB_PATH =
-        System.getProperty("user.home")
-        + File.separator + "AppData"
-        + File.separator + "Local"
-        + File.separator + "NIMS"
-        + File.separator + "nims_local.db";
-
-    private static final String JDBC_URL = "jdbc:sqlite:" + DB_PATH;
+    private static String dbPath() {
+        return System.getProperty("user.home")
+            + File.separator + "AppData"
+            + File.separator + "Local"
+            + File.separator + "NIMS"
+            + File.separator + "nims_local_branch" + ConfigLoader.getBranchId() + ".db";
+    }
 
     private static Connection connection;
 
@@ -58,11 +56,11 @@ public class DatabaseManager {
 
     private static void setupDatabase() throws SQLException {
         // Create the NIMS folder in AppData if it doesn't exist
-        File dbFile = new File(DB_PATH);
+        File dbFile = new File(dbPath());
         dbFile.getParentFile().mkdirs();
 
         // Open the connection
-        connection = DriverManager.getConnection(JDBC_URL);
+        connection = DriverManager.getConnection("jdbc:sqlite:" + dbPath());
 
         // These two PRAGMA settings make SQLite safer and more reliable
         Statement st = connection.createStatement();
@@ -72,6 +70,8 @@ public class DatabaseManager {
 
         createTables();
         createDefaultAdmin();
+        seedBranches();
+        seedDemoData();
     }
 
     private static void createTables() throws SQLException {
@@ -95,6 +95,7 @@ public class DatabaseManager {
                 product_id    INTEGER PRIMARY KEY AUTOINCREMENT,
                 name          TEXT    NOT NULL,
                 sku           TEXT    NOT NULL UNIQUE,
+                barcode       TEXT    UNIQUE,
                 category      TEXT    NOT NULL,
                 unit          TEXT    NOT NULL DEFAULT 'units',
                 min_threshold INTEGER NOT NULL DEFAULT 10,
@@ -139,6 +140,36 @@ public class DatabaseManager {
                 created_at TEXT    DEFAULT (datetime('now'))
             )
         """);
+        
+        // Branches - a small static reference list of known Naivas branches.
+        // This local copy exists so the Transfer screen has a dropdown of valid destinations
+        // even when offline. It is seeded once below, not user-editable from the UI.
+        st.execute("""
+            CREATE TABLE IF NOT EXISTS branches (
+                branch_id   INTEGER PRIMARY KEY,
+                branch_name TEXT    NOT NULL UNIQUE
+            )
+        """);
+
+        // Transfers - inter-branch stock movement records.
+        // status: PENDING (deducted at source, not yet received) -> RECEIVED (added at destination)
+        st.execute("""
+            CREATE TABLE IF NOT EXISTS transfers (
+                transfer_id     INTEGER PRIMARY KEY AUTOINCREMENT,
+                transfer_uuid   TEXT    NOT NULL UNIQUE,
+                product_id      INTEGER NOT NULL REFERENCES products(product_id),
+                quantity        INTEGER NOT NULL,
+                from_branch_id  INTEGER NOT NULL,
+                to_branch_id    INTEGER NOT NULL,
+                status          TEXT    NOT NULL DEFAULT 'PENDING',
+                notes           TEXT,
+                created_by      INTEGER NOT NULL REFERENCES users(user_id),
+                created_at      TEXT    DEFAULT (datetime('now')),
+                received_by     INTEGER REFERENCES users(user_id),
+                received_at     TEXT,
+                synced          INTEGER NOT NULL DEFAULT 0
+            )
+        """);
 
         // Sync log - history of every sync attempt
         st.execute("""
@@ -155,6 +186,11 @@ public class DatabaseManager {
         st.execute("""
             CREATE INDEX IF NOT EXISTS idx_pending
             ON transactions(synced)
+        """);
+
+        st.execute("""
+            CREATE INDEX IF NOT EXISTS idx_barcode
+            ON products(barcode)
         """);
 
         st.close();
@@ -175,6 +211,44 @@ public class DatabaseManager {
                      + "VALUES ('admin', '" + hash + "', 'Administrator', 'MANAGER')");
             System.out.println("Default admin created. Username: admin | Password: admin123");
             System.out.println("PLEASE CHANGE THIS PASSWORD AFTER FIRST LOGIN.");
+        }
+        st.close();
+    }
+
+    private static void seedBranches() throws SQLException {
+        Statement st = connection.createStatement();
+        var rs = st.executeQuery("SELECT COUNT(*) FROM branches");
+        int count = rs.next() ? rs.getInt(1) : 0;
+        rs.close();
+        if (count == 0) {
+            st.executeUpdate("INSERT INTO branches (branch_id, branch_name) VALUES "
+                + "(1,'Naivas Westlands'), (2,'Naivas CBD'), (3,'Naivas Mombasa Road'), "
+                + "(4,'Naivas Kisumu'), (5,'Naivas Nakuru')");
+        }
+        st.close();
+    }
+
+    private static void seedDemoData() throws SQLException {
+        Statement st = connection.createStatement();
+        var rs = st.executeQuery("SELECT COUNT(*) FROM products");
+        int count = rs.next() ? rs.getInt(1) : 0;
+        rs.close();
+
+        if (count == 0) {
+            System.out.println("Empty database detected. Seeding demo data...");
+            String[] products = {
+                "INSERT INTO products (name, sku, category, unit) VALUES ('Unga Wa Dola 2kg', 'SKU-001', 'Grocery', 'bales')",
+                "INSERT INTO products (name, sku, category, unit) VALUES ('Menengai Soap 1kg', 'SKU-002', 'Cleaning', 'boxes')",
+                "INSERT INTO products (name, sku, category, unit) VALUES ('Keringet Water 1L', 'SKU-003', 'Beverages', 'bottles')"
+            };
+            for (String p : products) st.executeUpdate(p);
+
+            String[] stock = {
+                "INSERT INTO stock_levels (product_id, current_quantity) VALUES (1, 50)",
+                "INSERT INTO stock_levels (product_id, current_quantity) VALUES (2, 20)",
+                "INSERT INTO stock_levels (product_id, current_quantity) VALUES (3, 100)"
+            };
+            for (String s : stock) st.executeUpdate(s);
         }
         st.close();
     }

@@ -22,6 +22,11 @@
             <Button text="Dashboard"     onAction="#initialize"       maxWidth="Infinity" styleClass="button, active-button"/>
             <Button text="Stock Receive" onAction="#goToStockReceive" maxWidth="Infinity" styleClass="button"/>
             <Button text="Stock Deduct"  onAction="#goToStockDeduct"  maxWidth="Infinity" styleClass="button"/>
+            <Button text="Transfers"     onAction="#goToTransfers"    maxWidth="Infinity" styleClass="button"/>
+            <HBox spacing="5" alignment="CENTER_LEFT">
+                <Button text="Incoming Transfers" onAction="#goToIncomingTransfers" maxWidth="Infinity" styleClass="button" HBox.hgrow="ALWAYS"/>
+                <Label fx:id="incomingBadge" text="0" style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-padding: 2 6; -fx-background-radius: 10; -fx-font-size: 10px;"/>
+            </HBox>
             <Button text="Products"      onAction="#goToProducts"     maxWidth="Infinity" styleClass="button"/>
             <Button text="Reorder Alerts" onAction="#goToAlerts"      maxWidth="Infinity" styleClass="button"/>
             <Button text="Reports"       onAction="#goToReports"      maxWidth="Infinity" styleClass="button"/>

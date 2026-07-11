@@ -1,0 +1,7 @@
+# Copy this file to config.properties (same folder) and fill in your real Supabase
+# PostgreSQL credentials. config.properties itself must NEVER be committed to git.
+db.cloud.url=jdbc:postgresql://YOUR-SUPABASE-HOST:5432/postgres
+db.cloud.user=postgres
+db.cloud.password=YOUR-PASSWORD-HERE
+branch.id=1
+branch.name=Naivas Westlands

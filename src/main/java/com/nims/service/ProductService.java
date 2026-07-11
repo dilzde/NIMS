@@ -17,7 +17,7 @@ public class ProductService {
         }
     }
 
-    /** Search products by name or SKU */
+    /** Search products by name, SKU or barcode */
     public List<Product> search(String term) {
         try {
             return productDAO.search(term);
@@ -26,8 +26,17 @@ public class ProductService {
         }
     }
 
+    /** Find a product by exact barcode match */
+    public Product findByBarcode(String barcode) {
+        try {
+            return productDAO.findByBarcode(barcode);
+        } catch (Exception e) {
+            throw new RuntimeException("Could not find product by barcode: " + e.getMessage());
+        }
+    }
+
     /** Add a new product. Throws clear errors for duplicate SKU or blank fields. */
-    public void addProduct(String name, String sku, String category,
+    public void addProduct(String name, String sku, String barcode, String category,
                            String unit, int minThreshold, int reorderQty) {
         if (name == null || name.isBlank())     throw new RuntimeException("Product name is required.");
         if (sku  == null || sku.isBlank())      throw new RuntimeException("SKU is required.");
@@ -35,10 +44,13 @@ public class ProductService {
         if (minThreshold < 0)                   throw new RuntimeException("Threshold cannot be negative.");
 
         try {
-            productDAO.insert(name.trim(), sku.trim().toUpperCase(),
+            productDAO.insert(name.trim(), sku.trim().toUpperCase(), barcode,
                               category.trim(), unit.trim(), minThreshold, reorderQty);
         } catch (Exception e) {
             if (e.getMessage() != null && e.getMessage().contains("UNIQUE")) {
+                if (e.getMessage().contains("barcode")) {
+                    throw new RuntimeException("A product with barcode '" + barcode + "' already exists.");
+                }
                 throw new RuntimeException("A product with SKU '" + sku + "' already exists.");
             }
             throw new RuntimeException("Could not add product: " + e.getMessage());

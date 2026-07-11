@@ -15,6 +15,7 @@ import java.util.List;
 public class StockReceiveController {
 
     @FXML private TextField          searchField;
+    @FXML private TextField          scanField;
     @FXML private TableView<Product> productTable;
     @FXML private TableColumn<Product,String>  colName;
     @FXML private TableColumn<Product,String>  colSku;
@@ -43,6 +44,28 @@ public class StockReceiveController {
         searchField.textProperty().addListener((obs, oldVal, newVal) -> {
             if (newVal.isBlank()) loadProducts(productService.getAllWithStock());
             else                  loadProducts(productService.search(newVal));
+        });
+
+        // Barcode scanning
+        scanField.setOnAction(event -> {
+            String scanVal = scanField.getText();
+            if (scanVal == null || scanVal.isBlank()) return;
+
+            Product p = productService.findByBarcode(scanVal);
+            if (p != null) {
+                // select in table
+                for (Product item : productTable.getItems()) {
+                    if (item.getProductId() == p.getProductId()) {
+                        productTable.getSelectionModel().select(item);
+                        break;
+                    }
+                }
+                quantitySpinner.requestFocus();
+                showResult("Barcode scanned: " + p.getName(), "green");
+            } else {
+                showResult("Barcode not found.", "red");
+            }
+            scanField.clear();
         });
     }
 

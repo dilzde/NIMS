@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.nims.controller.IncomingTransferController"
+      style="-fx-padding: 30; -fx-spacing: 15; -fx-background-color: #F4F6F9;">
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="← Back" onAction="#goBack" style="-fx-cursor: hand;"/>
+        <Label text="Incoming Transfers" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1B2A4A;"/>
+    </HBox>
+
+    <TableView fx:id="transferTable" prefHeight="350" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colTransferId" text="Transfer UUID" prefWidth="250"/>
+            <TableColumn fx:id="colProduct"    text="Product ID"    prefWidth="100"/>
+            <TableColumn fx:id="colQty"        text="Quantity"      prefWidth="100"/>
+            <TableColumn fx:id="colFrom"       text="From Branch"   prefWidth="150"/>
+            <TableColumn fx:id="colDate"       text="Date Sent"     prefWidth="150"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Confirm Receipt" onAction="#handleConfirm"
+                style="-fx-background-color: #2D6A4F; -fx-text-fill: white; -fx-padding: 10 20; -fx-cursor: hand;"/>
+        <Label fx:id="resultLabel" text="" style="-fx-font-size: 13;"/>
+    </HBox>
+</VBox>

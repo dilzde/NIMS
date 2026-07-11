@@ -11,8 +11,17 @@
         <Label text="Stock Receive" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1B2A4A;"/>
     </HBox>
 
-    <Label text="Search Product:"/>
-    <TextField fx:id="searchField" promptText="Type product name or SKU..." maxWidth="400"/>
+    <HBox spacing="15" alignment="CENTER_LEFT">
+        <VBox spacing="5">
+            <Label text="Scan Barcode:"/>
+            <TextField fx:id="scanField" promptText="Scan here..." prefWidth="200"
+                       style="-fx-border-color: #2D6A4F; -fx-border-width: 2;"/>
+        </VBox>
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Or Search Product Manually:"/>
+            <TextField fx:id="searchField" promptText="Type product name or SKU..." maxWidth="400"/>
+        </VBox>
+    </HBox>
 
     <TableView fx:id="productTable" prefHeight="250">
         <columns>

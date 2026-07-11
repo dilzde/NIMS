@@ -18,12 +18,13 @@
 
     <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="colName"      text="Name"      prefWidth="200"/>
-            <TableColumn fx:id="colSku"       text="SKU"       prefWidth="100"/>
-            <TableColumn fx:id="colCategory"  text="Category"  prefWidth="120"/>
-            <TableColumn fx:id="colUnit"      text="Unit"      prefWidth="80"/>
-            <TableColumn fx:id="colThreshold" text="Min Stock" prefWidth="90"/>
-            <TableColumn fx:id="colQty"       text="Current Qty" prefWidth="100"/>
+            <TableColumn fx:id="colName"      text="Name"      prefWidth="180"/>
+            <TableColumn fx:id="colSku"       text="SKU"       prefWidth="90"/>
+            <TableColumn fx:id="colBarcode"   text="Barcode"   prefWidth="100"/>
+            <TableColumn fx:id="colCategory"  text="Category"  prefWidth="110"/>
+            <TableColumn fx:id="colUnit"      text="Unit"      prefWidth="70"/>
+            <TableColumn fx:id="colThreshold" text="Min Stock" prefWidth="80"/>
+            <TableColumn fx:id="colQty"       text="Current Qty" prefWidth="90"/>
         </columns>
     </TableView>
 
@@ -31,8 +32,10 @@
     <VBox fx:id="formPanel" style="-fx-background-color: white; -fx-padding: 20; -fx-spacing: 10; -fx-border-color: #D0D8E8;">
         <Label text="Add New Product" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
         <HBox spacing="15">
-            <VBox spacing="4"><Label text="Product Name *"/><TextField fx:id="txtName" prefWidth="200"/></VBox>
-            <VBox spacing="4"><Label text="SKU *"/><TextField fx:id="txtSku" prefWidth="120"/></VBox>
+            <VBox spacing="4"><Label text="Product Name *"/><TextField fx:id="txtName" prefWidth="180"/></VBox>
+            <VBox spacing="4"><Label text="SKU *"/><TextField fx:id="txtSku" prefWidth="100"/></VBox>
+            <VBox spacing="4"><Label text="Barcode (Optional)"/><TextField fx:id="txtBarcode" prefWidth="120"/></VBox>
+
             <VBox spacing="4"><Label text="Category *"/><TextField fx:id="txtCategory" prefWidth="150"/></VBox>
             <VBox spacing="4"><Label text="Unit *"/><TextField fx:id="txtUnit" prefWidth="80"/></VBox>
         </HBox>

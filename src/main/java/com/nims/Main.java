@@ -24,7 +24,8 @@ public class Main extends Application {
             getClass().getResource("/com/nims/views/login.fxml")
         );
         Scene scene = new Scene(loader.load(), 500, 400);
-        stage.setTitle("NIMS - Naivas Inventory Management System");
+        stage.setTitle("NIMS - " + com.nims.util.ConfigLoader.getBranchName(DatabaseManager.getConnection())
+            + " (Branch " + com.nims.util.ConfigLoader.getBranchId() + ")");
         stage.setScene(scene);
         stage.setResizable(false);
         stage.show();

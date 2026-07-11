@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.nims.controller.UserController"
+      style="-fx-padding: 30; -fx-spacing: 15; -fx-background-color: #F4F6F9;">
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="← Back" onAction="#goBack" style="-fx-cursor: hand;"/>
+        <Label text="User Management" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1B2A4A;"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button text="+ Add User" onAction="#handleShowAddForm"
+                style="-fx-background-color: #1B2A4A; -fx-text-fill: white; -fx-cursor: hand;"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="Change Role" onAction="#handleChangeRole" style="-fx-cursor: hand;"/>
+        <Button text="Reset Password" onAction="#handleResetPassword" style="-fx-cursor: hand;"/>
+        <Label fx:id="statusLabel" text="" style="-fx-text-fill: #1B2A4A;"/>
+    </HBox>
+
+    <TableView fx:id="userTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colFullName" text="Full Name" prefWidth="250"/>
+            <TableColumn fx:id="colUsername" text="Username"  prefWidth="150"/>
+            <TableColumn fx:id="colRole"     text="Role"      prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <!-- Add user form (hidden by default) -->
+    <VBox fx:id="formPanel" style="-fx-background-color: white; -fx-padding: 20; -fx-spacing: 10; -fx-border-color: #D0D8E8;">
+        <Label text="Add New User" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+        <HBox spacing="15">
+            <VBox spacing="4"><Label text="Full Name *"/><TextField fx:id="txtFullName" prefWidth="200"/></VBox>
+            <VBox spacing="4"><Label text="Username *"/><TextField fx:id="txtUsername" prefWidth="150"/></VBox>
+            <VBox spacing="4"><Label text="Password *"/><PasswordField fx:id="txtPassword" prefWidth="150"/></VBox>
+            <VBox spacing="4">
+                <Label text="Role *"/>
+                <ChoiceBox fx:id="roleBox" prefWidth="100">
+                    <items>
+                        <FXCollections fx:factory="observableArrayList">
+                            <String fx:value="MANAGER"/>
+                            <String fx:value="STAFF"/>
+                        </FXCollections>
+                    </items>
+                </ChoiceBox>
+            </VBox>
+        </HBox>
+        <Label fx:id="formError" text="" style="-fx-text-fill: red;"/>
+        <HBox spacing="10">
+            <Button text="Save User" onAction="#handleSave"
+                    style="-fx-background-color: #1B2A4A; -fx-text-fill: white; -fx-cursor: hand;"/>
+            <Button text="Cancel" onAction="#handleCancelForm" style="-fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+</VBox>

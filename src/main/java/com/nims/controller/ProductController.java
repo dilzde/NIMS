@@ -19,6 +19,7 @@ public class ProductController {
     @FXML private TableView<Product> productTable;
     @FXML private TableColumn<Product,String>  colName;
     @FXML private TableColumn<Product,String>  colSku;
+    @FXML private TableColumn<Product,String>  colBarcode;
     @FXML private TableColumn<Product,String>  colCategory;
     @FXML private TableColumn<Product,String>  colUnit;
     @FXML private TableColumn<Product,Integer> colThreshold;
@@ -26,7 +27,7 @@ public class ProductController {
 
     // Add form panel
     @FXML private VBox    formPanel;
-    @FXML private TextField txtName, txtSku, txtCategory, txtUnit;
+    @FXML private TextField txtName, txtSku, txtBarcode, txtCategory, txtUnit;
     @FXML private Spinner<Integer> spnThreshold, spnReorderQty;
     @FXML private Label   formError;
 
@@ -42,6 +43,7 @@ public class ProductController {
 
         colName.setCellValueFactory(d -> new javafx.beans.property.SimpleStringProperty(d.getValue().getName()));
         colSku.setCellValueFactory(d -> new javafx.beans.property.SimpleStringProperty(d.getValue().getSku()));
+        colBarcode.setCellValueFactory(d -> new javafx.beans.property.SimpleStringProperty(d.getValue().getBarcode()));
         colCategory.setCellValueFactory(d -> new javafx.beans.property.SimpleStringProperty(d.getValue().getCategory()));
         colUnit.setCellValueFactory(d -> new javafx.beans.property.SimpleStringProperty(d.getValue().getUnit()));
         colThreshold.setCellValueFactory(d -> new javafx.beans.property.SimpleObjectProperty<>(d.getValue().getMinThreshold()));
@@ -75,7 +77,7 @@ public class ProductController {
         formError.setText("");
         try {
             productService.addProduct(
-                txtName.getText(), txtSku.getText(), txtCategory.getText(),
+                txtName.getText(), txtSku.getText(), txtBarcode.getText(), txtCategory.getText(),
                 txtUnit.getText(), spnThreshold.getValue(), spnReorderQty.getValue()
             );
             loadProducts();
@@ -94,7 +96,7 @@ public class ProductController {
     }
 
     private void clearForm() {
-        txtName.clear(); txtSku.clear(); txtCategory.clear(); txtUnit.clear();
+        txtName.clear(); txtSku.clear(); txtBarcode.clear(); txtCategory.clear(); txtUnit.clear();
         formError.setText("");
     }
 

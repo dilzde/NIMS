@@ -40,7 +40,10 @@ public class DashboardController {
     // Welcome label showing logged-in user's name
     @FXML private Label welcomeLabel;
 
+    @FXML private Label incomingBadge;
+
     private final ProductService productService = new ProductService();
+    private final com.nims.service.TransferService transferService = new com.nims.service.TransferService();
     private final SyncEngine syncEngine = new SyncEngine();
 
     /** Called automatically by JavaFX when the screen loads */
@@ -99,12 +102,23 @@ public class DashboardController {
                     .toList()
             ));
         }
+
+        // Update incoming transfers badge
+        int incomingCount = transferService.getIncomingPending().size();
+        if (incomingCount > 0) {
+            incomingBadge.setText(String.valueOf(incomingCount));
+            incomingBadge.setVisible(true);
+        } else {
+            incomingBadge.setVisible(false);
+        }
     }
 
     // Navigation methods — called by sidebar buttons in dashboard.fxml
 
     @FXML private void goToStockReceive() { loadScreen("stock_receive.fxml", "Stock Receive"); }
     @FXML private void goToStockDeduct()  { loadScreen("stock_deduct.fxml",  "Stock Deduct"); }
+    @FXML private void goToTransfers()    { loadScreen("transfer_stock.fxml","Transfer Stock"); }
+    @FXML private void goToIncomingTransfers() { loadScreen("incoming_transfers.fxml", "Incoming Transfers"); }
     @FXML private void goToProducts()     { loadScreen("products.fxml",      "Products"); }
     @FXML private void goToAlerts()       { loadScreen("alerts.fxml",        "Reorder Alerts"); }
     @FXML private void goToReports()      { loadScreen("reports.fxml",       "Reports"); }

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.nims.controller.AlertController"
+      style="-fx-padding: 30; -fx-spacing: 15; -fx-background-color: #F4F6F9;">
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="← Back" onAction="#goBack" style="-fx-cursor: hand;"/>
+        <Label text="Reorder Alerts" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1B2A4A;"/>
+    </HBox>
+
+    <Label text="Products below minimum stock threshold:" style="-fx-text-fill: #4A5568;"/>
+
+    <TableView fx:id="alertTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colName"       text="Product"        prefWidth="220"/>
+            <TableColumn fx:id="colSku"        text="SKU"            prefWidth="100"/>
+            <TableColumn fx:id="colCurrentQty" text="Current Qty"    prefWidth="100"/>
+            <TableColumn fx:id="colThreshold"  text="Min Threshold"  prefWidth="110"/>
+            <TableColumn fx:id="colReorderQty" text="Reorder Qty"    prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Generate Purchase Order" onAction="#handleGenerateOrder"
+                style="-fx-background-color: #1B2A4A; -fx-text-fill: white; -fx-cursor: hand; -fx-padding: 10 20;"/>
+    </HBox>
+
+    <Label fx:id="statusLabel" text="" style="-fx-font-size: 12;"/>
+</VBox>

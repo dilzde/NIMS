@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.nims.controller.StockReceiveController"
+      style="-fx-padding: 30; -fx-spacing: 15; -fx-background-color: #F4F6F9;">
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="← Back" onAction="#goBack" style="-fx-cursor: hand;"/>
+        <Label text="Stock Receive" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1B2A4A;"/>
+    </HBox>
+
+    <Label text="Search Product:"/>
+    <TextField fx:id="searchField" promptText="Type product name or SKU..." maxWidth="400"/>
+
+    <TableView fx:id="productTable" prefHeight="250">
+        <columns>
+            <TableColumn fx:id="colName" text="Product Name" prefWidth="300"/>
+            <TableColumn fx:id="colSku"  text="SKU"          prefWidth="120"/>
+            <TableColumn fx:id="colQty"  text="Current Qty"  prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <VBox spacing="5">
+            <Label text="Quantity to Receive:"/>
+            <Spinner fx:id="quantitySpinner" prefWidth="120" editable="true"/>
+        </VBox>
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Supplier / Notes (optional):"/>
+            <TextArea fx:id="notesArea" prefHeight="60" promptText="e.g. Delivery from Bidco Kenya"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="10">
+        <Button text="Confirm Receipt" onAction="#handleConfirm"
+                style="-fx-background-color: #2D6A4F; -fx-text-fill: white; -fx-padding: 10 20; -fx-cursor: hand;"/>
+        <Button text="Cancel" onAction="#handleCancel"
+                style="-fx-padding: 10 20; -fx-cursor: hand;"/>
+    </HBox>
+
+    <Label fx:id="resultLabel" text="" style="-fx-font-size: 13;"/>
+</VBox>

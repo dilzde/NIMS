@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.nims.controller.SyncLogController"
+      style="-fx-padding: 30; -fx-spacing: 15; -fx-background-color: #F4F6F9;">
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="← Back"   onAction="#goBack"         style="-fx-cursor: hand;"/>
+        <Label text="Sync Log" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1B2A4A;"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button text="Refresh"   onAction="#handleRefresh"  style="-fx-cursor: hand;"/>
+    </HBox>
+
+    <TableView fx:id="logTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colUuid"   text="Transaction UUID"  prefWidth="280"/>
+            <TableColumn fx:id="colStatus" text="Status"            prefWidth="90"/>
+            <TableColumn fx:id="colError"  text="Error"             prefWidth="200"/>
+            <TableColumn fx:id="colTime"   text="Attempted At"      prefWidth="160"/>
+        </columns>
+    </TableView>
+</VBox>

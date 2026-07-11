@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.nims.controller.DashboardController"
+            styleClass="root">
+
+    <stylesheets>
+        <URL value="@../styles/style.css" />
+    </stylesheets>
+
+    <!-- LEFT SIDEBAR -->
+    <left>
+        <VBox styleClass="sidebar" spacing="8" minWidth="240">
+            <VBox spacing="4" style="-fx-padding: 0 0 24 12;">
+                <Label text="NIMS" styleClass="title-label"/>
+                <Label fx:id="welcomeLabel" text="Welcome" styleClass="subtitle-label" wrapText="true"/>
+            </VBox>
+
+            <Button text="Dashboard"     onAction="#initialize"       maxWidth="Infinity" styleClass="button, active-button"/>
+            <Button text="Stock Receive" onAction="#goToStockReceive" maxWidth="Infinity" styleClass="button"/>
+            <Button text="Stock Deduct"  onAction="#goToStockDeduct"  maxWidth="Infinity" styleClass="button"/>
+            <Button text="Products"      onAction="#goToProducts"     maxWidth="Infinity" styleClass="button"/>
+            <Button text="Reorder Alerts" onAction="#goToAlerts"      maxWidth="Infinity" styleClass="button"/>
+            <Button text="Reports"       onAction="#goToReports"      maxWidth="Infinity" styleClass="button"/>
+            <Button text="Users"         onAction="#goToUsers"        maxWidth="Infinity" styleClass="button"/>
+            <Button text="Sync Log"      onAction="#goToSyncLog"      maxWidth="Infinity" styleClass="button"/>
+            <Pane VBox.vgrow="ALWAYS"/>
+            <Button text="Sign Out"      onAction="#signOut"          maxWidth="Infinity" styleClass="button, danger-button"/>
+        </VBox>
+    </left>
+
+    <!-- MAIN CONTENT -->
+    <center>
+        <VBox style="-fx-padding: 32; -fx-spacing: 24; -fx-background-color: #FAFAFA;">
+
+            <!-- Top bar -->
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <Label text="Stock Overview" styleClass="title-label"/>
+                <Pane HBox.hgrow="ALWAYS"/>
+                <Label fx:id="syncStatusLabel" text="CHECKING..." style="-fx-font-weight: 600; -fx-text-fill: #F59E0B; -fx-background-color: #FEF3C7; -fx-padding: 4 12; -fx-background-radius: 999; -fx-font-size: 12px;"/>
+            </HBox>
+
+            <!-- Low-stock alert panel -->
+            <VBox fx:id="alertPanel" styleClass="card" style="-fx-background-color: #FEF2F2; -fx-border-color: #FCA5A5;">
+                <Label text="Low Stock Alerts" style="-fx-font-weight: 600; -fx-text-fill: #991B1B; -fx-padding: 0 0 12 0;"/>
+                <ListView fx:id="alertList" maxHeight="100" style="-fx-background-color: transparent;"/>
+            </VBox>
+
+            <!-- Stock overview table -->
+            <VBox styleClass="card" VBox.vgrow="ALWAYS" style="-fx-padding: 0;">
+                <TableView fx:id="stockTable" VBox.vgrow="ALWAYS" styleClass="table-view">
+                    <columns>
+                        <TableColumn fx:id="colName"     text="Product Name" prefWidth="280"/>
+                        <TableColumn fx:id="colSku"      text="SKU"          prefWidth="120"/>
+                        <TableColumn fx:id="colCategory" text="Category"     prefWidth="160"/>
+                        <TableColumn fx:id="colQty"      text="Qty"          prefWidth="100"/>
+                        <TableColumn fx:id="colStatus"   text="Status"       prefWidth="100"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+        </VBox>
+    </center>
+</BorderPane>

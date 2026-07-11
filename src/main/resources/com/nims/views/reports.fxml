@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.nims.controller.ReportController"
+      style="-fx-padding: 30; -fx-spacing: 15; -fx-background-color: #F4F6F9;">
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="← Back" onAction="#goBack" style="-fx-cursor: hand;"/>
+        <Label text="Stock Movement Report" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1B2A4A;"/>
+    </HBox>
+
+    <HBox spacing="20" alignment="CENTER_LEFT">
+        <VBox spacing="4"><Label text="From:"/><DatePicker fx:id="dpFrom"/></VBox>
+        <VBox spacing="4"><Label text="To:"/>  <DatePicker fx:id="dpTo"/></VBox>
+        <Button text="Generate Report" onAction="#handleGenerate"
+                style="-fx-background-color: #1B2A4A; -fx-text-fill: white; -fx-cursor: hand; -fx-padding: 10 20;" VBox.vgrow="ALWAYS"/>
+        <Button text="Export to CSV"   onAction="#handleExport"
+                style="-fx-background-color: #2D6A4F; -fx-text-fill: white; -fx-cursor: hand; -fx-padding: 10 20;"/>
+    </HBox>
+
+    <Label fx:id="summaryLabel" text="" style="-fx-font-weight: bold; -fx-text-fill: #1B2A4A;"/>
+
+    <TableView fx:id="reportTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colProduct"   text="Product"    prefWidth="180"/>
+            <TableColumn fx:id="colSku"       text="SKU"        prefWidth="90"/>
+            <TableColumn fx:id="colType"      text="Type"       prefWidth="90"/>
+            <TableColumn fx:id="colQty"       text="Qty"        prefWidth="60"/>
+            <TableColumn fx:id="colUser"      text="By"         prefWidth="100"/>
+            <TableColumn fx:id="colTimestamp" text="Timestamp"  prefWidth="150"/>
+            <TableColumn fx:id="colSync"      text="Sync"       prefWidth="80"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="statusLabel" text="" style="-fx-font-size: 12;"/>
+</VBox>

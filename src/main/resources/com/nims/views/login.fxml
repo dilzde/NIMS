@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.nims.controller.LoginController"
+      alignment="CENTER" spacing="24"
+      styleClass="root" style="-fx-padding: 48;">
+
+    <stylesheets>
+        <URL value="@../styles/style.css" />
+    </stylesheets>
+
+    <VBox alignment="CENTER" spacing="8">
+        <Label text="NIMS" styleClass="title-label"/>
+        <Label text="Naivas Inventory Management System" styleClass="subtitle-label"/>
+    </VBox>
+
+    <VBox spacing="16" maxWidth="320">
+        <TextField fx:id="usernameField" promptText="Username" styleClass="text-field"/>
+        <PasswordField fx:id="passwordField" promptText="Password" styleClass="password-field"/>
+        <Button text="Sign In" onAction="#handleLogin" maxWidth="Infinity" styleClass="button"/>
+    </VBox>
+
+    <Label fx:id="errorLabel" style="-fx-text-fill: #DC2626; -fx-font-size: 14px; -fx-font-weight: 500;"/>
+
+</VBox>

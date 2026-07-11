@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.nims.controller.ProductController"
+      style="-fx-padding: 30; -fx-spacing: 15; -fx-background-color: #F4F6F9;">
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <Button text="← Back" onAction="#goBack" style="-fx-cursor: hand;"/>
+        <Label text="Product Catalogue" style="-fx-font-size: 20; -fx-font-weight: bold; -fx-text-fill: #1B2A4A;"/>
+        <Pane HBox.hgrow="ALWAYS"/>
+        <Button text="+ Add Product" onAction="#handleShowAddForm"
+                style="-fx-background-color: #1B2A4A; -fx-text-fill: white; -fx-cursor: hand;"/>
+    </HBox>
+
+    <TextField fx:id="searchField" promptText="Search by name or SKU..." maxWidth="350"/>
+
+    <TableView fx:id="productTable" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colName"      text="Name"      prefWidth="200"/>
+            <TableColumn fx:id="colSku"       text="SKU"       prefWidth="100"/>
+            <TableColumn fx:id="colCategory"  text="Category"  prefWidth="120"/>
+            <TableColumn fx:id="colUnit"      text="Unit"      prefWidth="80"/>
+            <TableColumn fx:id="colThreshold" text="Min Stock" prefWidth="90"/>
+            <TableColumn fx:id="colQty"       text="Current Qty" prefWidth="100"/>
+        </columns>
+    </TableView>
+
+    <!-- Add product form (hidden by default) -->
+    <VBox fx:id="formPanel" style="-fx-background-color: white; -fx-padding: 20; -fx-spacing: 10; -fx-border-color: #D0D8E8;">
+        <Label text="Add New Product" style="-fx-font-weight: bold; -fx-font-size: 14;"/>
+        <HBox spacing="15">
+            <VBox spacing="4"><Label text="Product Name *"/><TextField fx:id="txtName" prefWidth="200"/></VBox>
+            <VBox spacing="4"><Label text="SKU *"/><TextField fx:id="txtSku" prefWidth="120"/></VBox>
+            <VBox spacing="4"><Label text="Category *"/><TextField fx:id="txtCategory" prefWidth="150"/></VBox>
+            <VBox spacing="4"><Label text="Unit *"/><TextField fx:id="txtUnit" prefWidth="80"/></VBox>
+        </HBox>
+        <HBox spacing="15">
+            <VBox spacing="4"><Label text="Min Threshold *"/><Spinner fx:id="spnThreshold" prefWidth="120" editable="true"/></VBox>
+            <VBox spacing="4"><Label text="Reorder Qty *"/><Spinner fx:id="spnReorderQty" prefWidth="120" editable="true"/></VBox>
+        </HBox>
+        <Label fx:id="formError" text="" style="-fx-text-fill: red;"/>
+        <HBox spacing="10">
+            <Button text="Save Product" onAction="#handleSave"
+                    style="-fx-background-color: #1B2A4A; -fx-text-fill: white; -fx-cursor: hand;"/>
+            <Button text="Cancel" onAction="#handleCancelForm" style="-fx-cursor: hand;"/>
+        </HBox>
+    </VBox>
+</VBox>
